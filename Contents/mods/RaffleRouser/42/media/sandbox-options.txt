@@ -1,0 +1,17 @@
+VERSION = 1,
+
+option RaffleRouser.WhoCanStart = { type = enum, numValues = 3, default = 1, page = RaffleRouser, translation = RaffleRouser_WhoCanStart, valueTranslation = RaffleRouser_WhoCanStart, }
+
+option RaffleRouser.ApprovedAccounts = { type = string, default = , page = RaffleRouser, translation = RaffleRouser_ApprovedAccounts, }
+
+option RaffleRouser.MaxEntryCap = { type = integer, min = 1, max = 100, default = 20, page = RaffleRouser, translation = RaffleRouser_MaxEntryCap, }
+
+option RaffleRouser.MaxTickets = { type = integer, min = 10, max = 2000, default = 500, page = RaffleRouser, translation = RaffleRouser_MaxTickets, }
+
+option RaffleRouser.TicketSeconds = { type = double, min = 0.0, max = 5.0, default = 0.5, page = RaffleRouser, translation = RaffleRouser_TicketSeconds, }
+
+option RaffleRouser.DrawSeconds = { type = double, min = 0.0, max = 10.0, default = 3.0, page = RaffleRouser, translation = RaffleRouser_DrawSeconds, }
+
+option RaffleRouser.InactiveDays = { type = integer, min = 1, max = 60, default = 7, page = RaffleRouser, translation = RaffleRouser_InactiveDays, }
+
+option RaffleRouser.ForcedAnnouncements = { type = enum, numValues = 3, default = 1, page = RaffleRouser, translation = RaffleRouser_ForcedAnnouncements, valueTranslation = RaffleRouser_ForcedAnnouncements, }

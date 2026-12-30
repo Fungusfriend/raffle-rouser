@@ -1,0 +1,71 @@
+/* Copyright (C) 2026 Fungusfriend
+   SPDX-License-Identifier: GPL-3.0-or-later
+   The icons and models are the game's own, used by name. The mod ships no copies of them. */
+module RaffleRouser
+{
+    imports
+    {
+        Base
+    }
+
+    /* No bowl tag and no FluidContainer, so vanilla recipes can't use it up and it can't hold food or water. */
+    item RaffleBowl
+    {
+        DisplayCategory = Junk,
+        ItemType = base:normal,
+        Weight = 0.5,
+        Icon = Bowl,
+        StaticModel = Base.BowlRice_Ground,
+        WorldStaticModel = Base.BowlRice_Ground,
+        Tooltip = Tooltip_RaffleRouser_Bowl,
+    }
+
+    item RaffleWinner
+    {
+        DisplayCategory = Junk,
+        ItemType = base:normal,
+        Weight = 0.1,
+        Icon = ScratchTicket,
+        StaticModel = Base.ScratchTicket,
+        WorldStaticModel = Base.ScratchTicket,
+    }
+
+    /* The bowls have a FluidContainer: without ItemCount, the game would leave the bowl unused. */
+    craftRecipe RaffleRouserMakeBowl
+    {
+        timedAction = Making,
+        time = 60,
+        OnTest = RaffleRouser.onTestMake,
+        OnCreate = RaffleRouser.onMakeBowl,
+        Tags = InHandCraft,
+        category = Miscellaneous,
+        inputs
+        {
+            item 1 tags[base:bowl] mode:destroy flags[ItemCount],
+            item 1 [Base.SheetPaper2] mode:destroy flags[ItemCount],
+        }
+        outputs
+        {
+            item 1 RaffleRouser.RaffleBowl,
+        }
+    }
+
+    /* No outputs: OnCreate makes the original bowl, so nothing is written to its mod data. */
+    craftRecipe RaffleRouserRecycleBowl
+    {
+        timedAction = Making,
+        time = 40,
+        OnTest = RaffleRouser.onTestRecycle,
+        OnCreate = RaffleRouser.onRecycleBowl,
+        AllowBatchCraft = false,
+        Tags = InHandCraft;RightClickOnly,
+        category = Miscellaneous,
+        inputs
+        {
+            item 1 [RaffleRouser.RaffleBowl] mode:destroy flags[ItemCount],
+        }
+        outputs
+        {
+        }
+    }
+}

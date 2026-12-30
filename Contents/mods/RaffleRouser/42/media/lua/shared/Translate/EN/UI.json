@@ -1,0 +1,15 @@
+{
+    "UI_RaffleRouser_Options": "Raffle-Rouser",
+    "UI_RaffleRouser_Level": "Raffle announcements",
+    "UI_RaffleRouser_LevelNone": "None",
+    "UI_RaffleRouser_LevelGeneric": "Generic actions",
+    "UI_RaffleRouser_LevelFull": "Full details",
+    "UI_RaffleRouser_Level_help": "What your character shows in chat when you run a raffle. None: nothing, so you can announce things in your own words. Generic: what you do and how many tickets, without names or winners. Full: also the name on each ticket added, removed, or drawn. If the server forces more than you pick, that applies.",
+    "UI_RaffleRouser_Level_minimum": "Minimum set in the sandbox options: %1",
+    "UI_RaffleRouser_Range": "Range of your raffle announcements",
+    "UI_RaffleRouser_RangeNear": "/me (as far as /say)",
+    "UI_RaffleRouser_RangeFar": "/melong (as far as /yell)",
+    "UI_RaffleRouser_Range_help": "Also for announcements that the server forces. If the server's chat doesn't have /melong, /me is used instead. If it has neither, /say or /yell is.",
+    "UI_RaffleRouser_ResetDefaults": "Reset to defaults",
+    "UI_RaffleRouser_ResetDefaults_tooltip": "Sets the options above back to their defaults. They're saved once you apply the page."
+}

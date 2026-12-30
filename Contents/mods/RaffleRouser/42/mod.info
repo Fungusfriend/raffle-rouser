@@ -1,0 +1,5 @@
+name=Raffle-Rouser
+id=RaffleRouser
+description=Run raffles in character on a roleplay server. Sell tickets from a bowl of paper slips, and let the server keep the entries and draw the winners at random. Whoever holds the bowl runs the raffle.
+versionMin=42.23.0
+modversion=0.8.0

@@ -1,0 +1,16 @@
+{
+    "ContextMenu_RaffleRouser_Start": "Start Raffle...",
+    "ContextMenu_RaffleRouser_Raffle": "Raffle: %1",
+    "ContextMenu_RaffleRouser_Add": "Add Tickets...",
+    "ContextMenu_RaffleRouser_Remove": "Remove Tickets...",
+    "ContextMenu_RaffleRouser_View": "View Entries",
+    "ContextMenu_RaffleRouser_Edit": "Edit Prizes and Cap...",
+    "ContextMenu_RaffleRouser_Close": "Close Entries",
+    "ContextMenu_RaffleRouser_Reopen": "Reopen Entries",
+    "ContextMenu_RaffleRouser_Draw": "Draw Ticket",
+    "ContextMenu_RaffleRouser_Award": "Award Prizes...",
+    "ContextMenu_RaffleRouser_Finish": "Finish Raffle",
+    "ContextMenu_RaffleRouser_Cancel": "Cancel Raffle...",
+    "ContextMenu_RaffleRouser_ViewOf": "View Raffle Entries: %1",
+    "ContextMenu_RaffleRouser_Staff": "Raffles (Staff)..."
+}
