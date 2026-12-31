@@ -15,8 +15,12 @@ runs the raffle.
 | Raffle Winner | The server makes one at each draw: "Raffle Winner (Jane Doe)", with the raffle, ticket number, winner, and prize in the tooltip, so a renamed ticket still shows who won. |
 
 A Raffle Bowl without a raffle can be turned back into the bowl it was made from (right-click it), with that bowl's name,
-condition, and mod data. The paper is gone. Markings from Item Personalization stay as they are on the Raffle Bowl by then, also ones
-added or removed since it was made.
+condition, and mod data. The paper is gone.
+
+With Item Personalization 0.21.0 or newer, the Raffle Bowl shows the markings of both the bowl and the paper. The bowl you
+get back has its own, as they are on the Raffle Bowl by then, and those made on the Raffle Bowl since. The paper's are gone
+with the paper. A Raffle Bowl made before both mods could tell them apart (Raffle-Rouser 0.8.1) also gives back the paper's
+markings, except scored ones, which a bowl can't have. With an older Item Personalization, the bowl gets them all.
 
 Right-click a Raffle Bowl that you carry, also in a bag:
 

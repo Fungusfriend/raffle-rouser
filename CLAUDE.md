@@ -34,7 +34,9 @@
   `actions`, and need a text without names, too.
 - A new sandbox option goes in `sandbox-options.txt`, `RR.DEFAULTS`, `RR.LIMITS`, and `Sandbox.json` (a test compares
   them). `SandboxReset.lua` knows combo, text, and number boxes, but no tick boxes.
-- `Bowls.copyMarkings` reads the mod data key of Item Personalization (`IPers.DATA_KEY` there). Keep the two the same.
+- `Bowls.lua` reads the mod data key of Item Personalization (`IPers.DATA_KEY` there). Keep the two the same. The original
+  bowl gets its markings with that mod's `giveBackMarks`, which leaves out the paper's. A replacement Raffle Bowl gets them
+  with `Bowls.copyMarkings`, which keeps the `part` of each. Both mods must also work without the other.
 - A new saved field goes in `Codec.lua`: both `encode` and the readers. Old files must still load, or raise `FORMAT` and
   read both.
 

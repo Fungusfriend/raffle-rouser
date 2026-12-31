@@ -53,4 +53,16 @@ function RR.onRecycleBowl(craftRecipeData, character)
     if bowl then RR.Server.recycle(character, bowl) end
 end
 
+-- Tells the Item Personalization mod, if it's there, that a Raffle Bowl comes apart again. Its markings then remember
+-- whether they're on the bowl or the paper. Older versions of that mod (before 0.21.0) have no such list.
+function RR.registerSeparable()
+    if ItemPersonalization and ItemPersonalization.SEPARABLE_TYPES then
+        ItemPersonalization.SEPARABLE_TYPES[RR.BOWL] = true
+    end
+end
+
+-- Fires on the client, on the server, and in single player once every mod's Lua has loaded, so the mods' order doesn't
+-- matter (Core.ResetLua, GameWindow.enter, GameServer.doMinimumInit, build 27379912).
+Events.OnGameBoot.Add(RR.registerSeparable)
+
 return RR

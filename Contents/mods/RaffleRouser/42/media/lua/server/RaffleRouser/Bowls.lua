@@ -40,9 +40,21 @@ end
 
 -- Gives target the markings that source has now, in place of its own. A list that's empty counts: they were removed.
 -- Without a list, source never had any, or got none when it was made, so target keeps its own.
+-- This copies the part each marking is on, too, so it's for making another Raffle Bowl.
 function Bowls.copyMarkings(source, target)
     local markings = source:getModData()[MARKINGS_KEY]
     if type(markings) == "table" then target:getModData()[MARKINGS_KEY] = copyInto({}, markings, 1) end
+end
+
+-- Gives the original bowl its own markings back from the Raffle Bowl, and those made on the whole Raffle Bowl, but not
+-- the paper's. Item Personalization knows which is which (since its version 0.21.0; see RR.registerSeparable). Without
+-- it, or without a list, it's the same as copyMarkings.
+local function giveBackMarkings(bowl, item)
+    if ItemPersonalization and ItemPersonalization.giveBackMarks and type(bowl:getModData()[MARKINGS_KEY]) == "table" then
+        ItemPersonalization.giveBackMarks(bowl, item)
+    else
+        Bowls.copyMarkings(bowl, item)
+    end
 end
 
 local function defaultName(item)
@@ -88,9 +100,9 @@ function Bowls.recordOriginal(player, bowl, source)
     sync(player, bowl)
 end
 
--- A new item that is the bowl this one was made from, with the markings that this one has now. A client can write
--- anything to the mod data of a bowl it holds, so only a type that's a bowl counts. Without one, such as when its mod was
--- removed, it's a plain bowl.
+-- A new item that is the bowl this one was made from, with the markings that this one has now, except the paper's.
+-- A client can write anything to the mod data of a bowl it holds, so only a type that's a bowl counts. Without one, such
+-- as when its mod was removed, it's a plain bowl.
 local function makeOriginal(bowl)
     local data = RR.bowlData(bowl)
     local original = data and data.original
@@ -100,7 +112,7 @@ local function makeOriginal(bowl)
     local item = instanceItem(original.type)
     if RR.isWhole(original.condition, 0) then item:setConditionNoSound(original.condition) end -- at most its maximum
     if type(original.data) == "table" then copyInto(item:getModData(), original.data, 1) end
-    Bowls.copyMarkings(bowl, item)
+    giveBackMarkings(bowl, item)
     if type(original.name) == "string" then
         item:setName(original.name)
         item:setCustomName(true)

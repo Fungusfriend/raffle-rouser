@@ -264,8 +264,9 @@ text, so an emoji or added word would break links to the entry.
 - **Rejected:** /yell in parentheses, which keeps the range; waiting for the chat mod to add /melong.
 - **By:** Fungusfriend, on Claude's suggestion
 
-### A bowl keeps the markings it got as a Raffle Bowl
+### ~~A bowl keeps the markings it got as a Raffle Bowl~~
 
+- **Status:** ❌ Superseded 2026-12-31 by [The paper's markings go with the paper](#the-papers-markings-go-with-the-paper).
 - **Date:** 2026-12-30
 - **Decision:** Turning a Raffle Bowl back gives the bowl the Item Personalization markings that it has then, not those
   from when it was made. The rest of its mod data and its name are still the original bowl's.
@@ -301,4 +302,15 @@ text, so an emoji or added word would break links to the entry.
 - **Reason:** Other mods can add bowls, such as a wooden one. Without the condition, making a Raffle Bowl and turning it
   back would repair a worn bowl for the cost of one paper.
 - **Rejected:** Only vanilla's two bowls; leaving out the condition until there's a bowl that needs it.
+- **By:** Fungusfriend
+
+### The paper's markings go with the paper
+
+- **Date:** 2026-12-31
+- **Decision:** Turning a Raffle Bowl back gives the bowl its own Item Personalization markings, as they are by then, and
+  those made on the whole Raffle Bowl, but not the paper's. Item Personalization decides which is which. Raffle Bowls made
+  before this don't say which part a marking is on, so all their markings count as made on the whole Raffle Bowl.
+- **Reason:** The paper is used up in the raffle, so its markings shouldn't turn up on the bowl. Item Personalization 0.21.0
+  links each marking to its part, which it didn't when the earlier decision was made.
+- **Rejected:** None recorded.
 - **By:** Fungusfriend
