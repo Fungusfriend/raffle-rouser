@@ -14,6 +14,8 @@ They run with the game API stubbed out, so they don't prove the game calls behav
 - `test_server.lua`: a raffle from start to finish, checks before and after actions, forged and repeated requests,
   who is told what to announce (also when it's forced), a new holder, two raffles at once, staff moves and cancels,
   restarts (also in the middle of writing the file), inactivity, recycling, and that no account name is sent to players.
+- `test_item_personalization.lua`: which markings the bowl gets back with the Item Personalization mod, with an older version
+  of it, and without it, and that a replacement Raffle Bowl keeps the part of each marking.
 - `test_action.lua`: the timed action's length, checks, and sounds, and that the server can rebuild it.
 - `test_client.lua`: menu options in each state, windows, announcements, and the mod options.
 - `test_singleplayer.lua`: both sides in one process.
@@ -59,6 +61,7 @@ Run them on a dedicated server with at least two clients, unless a case says oth
 | 29 | [The minimum in the level option's tooltip](#case-29-the-minimum-in-the-level-options-tooltip) | | |
 | 30 | [With Item Personalization](#case-30-with-item-personalization) | | |
 | 31 | [Another mod's bowl](#case-31-another-mods-bowl) | | |
+| 32 | [The paper's markings](#case-32-the-papers-markings) | | |
 
 ### Case 1: Making a Raffle Bowl
 
@@ -411,6 +414,26 @@ module TestBowls
 
 **Pass:** In step 3 both come back as wooden bowls with condition 3, one with its name. In step 4 you get a vanilla Bowl, and
 there are no errors in the console.
+
+### Case 32: The paper's markings
+
+The paper is used up, so the bowl must not come back with its markings.
+
+**Setup:** Item Personalization 0.21.0 or newer, a sharp knife, and paint. Run it once with Item Personalization before
+Raffle-Rouser in the mod list, and once after it. For step 6, a Raffle Bowl made with Raffle-Rouser 0.8.0 from an etched
+bowl and a painted sheet.
+
+1. Etch something on a Bowl. Paint something else on a blank Sheet of Paper, and score it.
+2. Make a Raffle Bowl from them, and hover over it.
+3. Paint a third thing on the Raffle Bowl.
+4. Recycle it, and hover over the bowl. Drop it, pick it up, and hover again.
+5. Do steps 1 to 3 again. Start a raffle, sell a ticket, close entries, draw, and finish the raffle. Hover over the bowl.
+6. Recycle the Raffle Bowl from version 0.8.0.
+7. Make a Raffle Bowl from an unmarked Bowl and a painted sheet, and recycle it.
+
+**Pass:** The Raffle Bowl shows all markings in steps 2 and 3. In steps 4 and 5 the bowl has the etching and the third
+marking, and neither of the paper's. In step 6 it has the etching and the paint. In step 7 it has none. There are no errors
+in the console.
 
 ## Results
 

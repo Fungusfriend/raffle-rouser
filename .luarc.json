@@ -40,6 +40,7 @@
         "ISServerSandboxOptionsUI",
         "ISTextEntryBox",
         "ISTimedActionQueue",
+        "ItemPersonalization",
         "ItemTag",
         "Joypad",
         "JoypadState",
